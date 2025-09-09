@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tarea curp</title>
+    <style>
+        body {
+            font-family: 'Franklin Gothic Medium';
+            padding: 10px;
+        }
+
+        label,
+        input,
+        select,
+        button {
+            display: block;
+            margin: 2px;
+
+        }
+
+        input,
+        select {
+            width: 100%;
+        }
+
+        button {
+            background: #0b79d0;
+            color: white;
+            border: none;
+            padding: 5px;
+        }
+
+        .output {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Generador de CURP</h2>
+    <label>Nombre:</label>
+    <input id="nombre" type="text" />
+
+
+    <label>Primer apellido:</label>
+    <input id="ap1" type="text" />
+
+
+    <label>Segundo apellido:</label>
+    <input id="ap2" type="text" />
+
+
+    <label>Sexo:</label>
+    <select id="sexo">
+        <option value=""></option>
+        <option value="H">Hombre</option>
+        <option value="M">Mujer</option>
+    </select>
+
+
+    <label>Entidad de nacimiento:</label>
+    <select id="ent">
+        <option value=""></option>
+        <option value="AS">Aguascalientes</option>
+        <option value="BC">Baja California</option>
+        <option value="BCS">Baja California Sur</option>
+        <option value="CC">Campeche</option>
+        <option value="CL">Coahuila</option>
+        <option value="CM">Colima</option>
+        <option value="CS">Chiapas</option>
+        <option value="CH">Chihuahua</option>
+        <option value="DF">Ciudad de Mexico</option>
+        <option value="DG">Durango</option>
+        <option value="GT">Guanajuato</option>
+        <option value="GR">Guerrero</option>
+        <option value="HG">Hidalgo</option>
+        <option value="JC">Jalisco</option>
+        <option value="MC">Mexico</option>
+        <option value="MN">Michoacan</option>
+        <option value="NL">Nuevo León</option>
+        <option value="CMX">Morelos</option>
+        <option value="JAL">Jalisco</option>
+        <option value="NE">Extranjero</option>
+    </select>
+
+
+    <label>Fecha de nacimiento:</label>
+    <select id="dia"></select>
+    <select id="mes"></select>
+    <select id="año"></select>
+
+
+    <button onclick="generarCURP()">Generar CURP</button>
+
+
+    <div id="curp" class="output">tu CURP es: </div>
+
+    <script>
+
+    function pad2(n){return (n<10?"0":"")+n;}
+
+    function generarCURP(){
+      let nombre = document.getElementById("nombre").value.trim().toUpperCase();
+      let ap1 = document.getElementById("ap1").value.trim().toUpperCase();
+      let ap2 = document.getElementById("ap2").value.trim().toUpperCase();
+      let sexo = document.getElementById("sexo").value;
+      let ent = document.getElementById("ent").value;
+      let d = document.getElementById("dia").value;
+      let m = document.getElementById("mes").value;
+      let y = document.getElementById("año").value;
+
+      if(!nombre||!ap1||!sexo||!ent||!d||!m||!y){
+        document.getElementById("curp").textContent = "Faltan datos";
+        return;
+      }
+
+      let iniciales = ap1.charAt(0)+(ap1.match(/[AEIOU]/)?ap1.match(/[AEIOU]/)[0]:"X")+(ap2?ap2.charAt(0):"X")+nombre.charAt(0);
+      let fecha = y.slice(-2)+pad2(m)+pad2(d);
+      let consonantes = (ap1.slice(1).match(/[^AEIOU]/)||["X"])[0] + (ap2.slice(1).match(/[^AEIOU]/)||["X"])[0] + (nombre.slice(1).match(/[^AEIOU]/)||["X"])[0];
+      let curp = (iniciales+fecha+sexo+ent+consonantes+"00").toUpperCase();
+
+      document.getElementById("curp").textContent = "Tu CURP es: "+curp;
+    }
+
+    window.onload = function(){
+      let diaSel=document.getElementById("dia");
+      diaSel.innerHTML="<option value=''>Día</option>";
+      for(let i=1;i<=31;i++){diaSel.innerHTML += `<option value='${i}'>${i}</option>`;}
+
+      let mesSel=document.getElementById("mes");
+      mesSel.innerHTML="<option value=''>Mes</option>";
+      for(let i=1;i<=12;i++){mesSel.innerHTML += `<option value='${i}'>${i}</option>`;}
+
+      let añoSel=document.getElementById("año");
+      añoSel.innerHTML="<option value=''>Año</option>";
+      for(let i=1950;i<=2025;i++){añoSel.innerHTML += `<option value='${i}'>${i}</option>`;}
+    }
+  </script>
+</body>
+
+</html>
